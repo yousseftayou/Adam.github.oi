@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Economy of E-Sports</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0151a;
+    --dark-red: #8b0000;
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --gray: #1a1a1a;
+    --light-gray: #2a2a2a;
+    --accent: #ff2233;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,21,26,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,245,240,0.6);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(192,21,26,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(192,21,26,0.06) 0%, transparent 60%);
+  }
+
+  .hero-slash {
+    position: absolute;
+    top: 0; right: 8%;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--red), transparent);
+    opacity: 0.4;
+    animation: pulse-line 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.6; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title .outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-title .red { color: var(--red); }
+
+  .hero-subtitle {
+    margin-top: 2.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-subtitle::before {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .hero-authors {
+    margin-top: 4rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,245,240,0.3);
+    animation: fadeUp 0.8s 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1s 1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-scroll span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(245,245,240,0.3);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scroll-anim 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scroll-anim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 3rem;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: rgba(192,21,26,0.08);
+    position: absolute;
+    top: 2rem; right: 3rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-tag::before {
+    content: '///';
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--red), transparent);
+    margin: 0;
+  }
+
+  /* ── INTRO ── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .intro-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .intro-bullets li {
+    padding: 1.2rem 1.5rem;
+    background: var(--gray);
+    border-left: 3px solid var(--red);
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(245,245,240,0.8);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .intro-bullets li:hover {
+    background: var(--light-gray);
+    transform: translateX(6px);
+  }
+
+  .intro-stat {
+    background: var(--gray);
+    border: 1px solid rgba(192,21,26,0.2);
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .intro-stat .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .intro-stat p {
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+    margin-top: 0.5rem;
+  }
+
+  /* ── ECOSYSTEM ── */
+  .eco-full { background: var(--gray); padding: 5rem 0; }
+
+  .eco-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .eco-chain {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 3rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+
+  .eco-node {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--black);
+    border: 1px solid rgba(192,21,26,0.2);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+  }
+
+  .eco-node:hover {
+    border-color: var(--red);
+    transform: translateY(-6px);
+  }
+
+  .eco-node .node-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .eco-node .node-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--red);
+  }
+
+  .eco-node .node-brands {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(245,245,240,0.4);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .eco-arrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--red);
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .eco-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .eco-bottom-card {
+    background: rgba(192,21,26,0.07);
+    border: 1px solid rgba(192,21,26,0.15);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .eco-bottom-card .card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.4);
+    margin-bottom: 0.8rem;
+  }
+
+  .eco-bottom-card .card-names {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  /* ── PROBLEM ── */
+  .problem-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .problem-text .big-statement {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .problem-text .sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.55);
+  }
+
+  .domino-visual {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    height: 200px;
+  }
+
+  .domino {
+    width: 28px;
+    background: var(--red);
+    border-radius: 2px;
+    transform-origin: bottom center;
+    animation: fall 3s ease-in-out infinite;
+  }
+
+  .domino:nth-child(1) { height: 120px; animation-delay: 0s; }
+  .domino:nth-child(2) { height: 140px; animation-delay: 0.15s; }
+  .domino:nth-child(3) { height: 160px; animation-delay: 0.3s; }
+  .domino:nth-child(4) { height: 180px; animation-delay: 0.45s; }
+  .domino:nth-child(5) { height: 200px; animation-delay: 0.6s; background: var(--dark-red); }
+
+  @keyframes fall {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-25deg); }
+  }
+
+  /* ── WEAKNESS ── */
+  .weakness-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .weakness-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .weakness-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .weakness-card:hover::before { transform: scaleX(1); }
+  .weakness-card:hover { border-color: rgba(192,21,26,0.3); }
+
+  .weakness-card .wc-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.3);
+    margin-bottom: 0.5rem;
+  }
+
+  .weakness-card .wc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .weakness-card .wc-issue {
+    font-size: 0.8rem;
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .weakness-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  /* ── MOVEMENT ── */
+  .movement-full { background: linear-gradient(135deg, var(--dark-red) 0%, #3a0000 50%, var(--black) 100%); padding: 5rem 0; }
+
+  .movement-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .movement-left .section-title { color: var(--white); }
+
+  .movement-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .step:hover { background: rgba(0,0,0,0.6); transform: translateX(8px); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--red);
+    min-width: 50px;
+    line-height: 1;
+  }
+
+  .step-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ── CHALLENGES ── */
+  .challenges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .challenge-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem;
+    background: var(--gray);
+    border-right: 3px solid var(--red);
+  }
+
+  .challenge-icon {
+    font-size: 1.8rem;
+    margin-top: 0.2rem;
+  }
+
+  .challenge-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(245,245,240,0.75);
+  }
+
+  /* ── FAZE CLAN ── */
+  .faze-full { background: var(--black); padding: 5rem 0; border-top: 1px solid rgba(192,21,26,0.2); border-bottom: 1px solid rgba(192,21,26,0.2); }
+
+  .faze-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .chart-container {
+    margin-top: 3rem;
+    background: var(--gray);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    height: 260px;
+    border-bottom: 1px solid rgba(245,245,240,0.1);
+    border-left: 1px solid rgba(245,245,240,0.1);
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 0.5rem;
+  }
+
+  .bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--dark-red), var(--red));
+    transition: opacity 0.2s;
+    position: relative;
+  }
+
+  .bar:hover { opacity: 0.85; }
+
+  .bar-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    color: var(--red);
+    position: absolute;
+    top: -1.5rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .bar-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,245,240,0.4);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .chart-note {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(245,245,240,0.4);
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ── EVALUATION ── */
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .eval-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .eval-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.2s;
+  }
+
+  .eval-item:hover { background: rgba(192,21,26,0.08); }
+
+  .eval-item.new {
+    background: var(--gray);
+    border-color: rgba(192,21,26,0.3);
+  }
+
+  .eval-num-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--red);
+    min-width: 40px;
+    line-height: 1;
+  }
+
+  .eval-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.7);
+    line-height: 1.3;
+  }
+
+  .eval-arrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--red);
+    text-align: center;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion-full {
+    background: var(--black);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(192,21,26,0.08) 0%, transparent 70%);
+  }
+
+  .conclusion-content { position: relative; max-width: 800px; }
+
+  .conclusion-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 8rem);
+    letter-spacing: 0.05em;
+    color: var(--red);
+    margin-bottom: 3rem;
+  }
+
+  .conclusion-content .big-q {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    line-height: 1.4;
+    color: rgba(245,245,240,0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .conclusion-content .big-q em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(192,21,26,0.2);
+  }
+
+  footer .f-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+  }
+
+  footer .f-credits {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(245,245,240,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .intro-grid, .problem-layout, .movement-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .weakness-grid { grid-template-columns: 1fr 1fr; }
+    .eval-grid { grid-template-columns: 1fr; }
+    .eval-arrow { transform: rotate(90deg); font-size: 3rem; }
+    .eco-chain { flex-wrap: wrap; justify-content: center; }
+    .eco-node { min-width: 140px; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">E/SPORTS</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#movement">Movement</a></li>
+    <li><a href="#faze">Case Study</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%; padding-left:3rem; padding-right:3rem;">
+  <div class="hero-bg"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-eyebrow">Institut des Métiers de Sport — Kénitra</div>
+  <h1 class="hero-title">
+    <span class="red">THE</span><br>
+    <span class="outline">ECONOMY</span><br>
+    <span>OF E-SPORTS</span>
+  </h1>
+  <div class="hero-subtitle">The Evolvement of E-Sports</div>
+  <div class="hero-authors">Adam Touil &nbsp;·&nbsp; Souhail Aaddi</div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="section-number">02</div>
+  <div class="section-tag">Evolution of Games</div>
+  <h2 class="section-title">Introduction<br>to E-Sports</h2>
+  <div class="intro-grid">
+    <ul class="intro-bullets">
+      <li>The world was introduced to gaming and e-sports, opening a new era of competitive digital entertainment.</li>
+      <li>Investors believed e-sports was the key channel to reach younger generations at scale.</li>
+      <li>Heavy investment flowed into players, venues, and game development ecosystems.</li>
+      <li>E-sports grew into a complete economy — a full-scale global industry worth billions.</li>
+    </ul>
+    <div>
+      <div class="intro-stat" style="margin-bottom:1.5rem;">
+        <div class="big-num">$1.8B</div>
+        <p>Global E-Sports Market Value</p>
+      </div>
+      <div class="intro-stat">
+        <div class="big-num">600M+</div>
+        <p>Global Viewers & Fans</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ECOSYSTEM -->
+<div class="eco-full" id="ecosystem">
+  <div class="eco-inner">
+    <div class="section-tag">How it works</div>
+    <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,6vw,6rem); line-height:1; margin-bottom:0;">E-Sports Ecosystem</h2>
+    <div class="eco-chain">
+      <div class="eco-node">
+        <div class="node-icon">🎮</div>
+        <div class="node-name">Gamers</div>
+        <div class="node-brands">Rocket League · Apex Legends · LoL</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-node">
+        <div class="node-icon">🏆</div>
+        <div class="node-name">Teams</div>
+        <div class="node-brands">T1 · Cloud9 · FaZe Clan</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-node">
+        <div class="node-icon">⚔️</div>
+        <div class="node-name">Leagues</div>
+        <div class="node-brands">League of Legends · ESL · Valorant</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-node">
+        <div class="node-icon">👁️</div>
+        <div class="node-name">Viewers</div>
+        <div class="node-brands">Twitch · YouTube</div>
+      </div>
+    </div>
+    <div class="eco-bottom">
+      <div class="eco-bottom-card">
+        <div class="card-label">Developers / Publishers</div>
+        <div class="card-names">Activision · Blizzard · EA Sports · Riot Games</div>
+      </div>
+      <div class="eco-bottom-card">
+        <div class="card-label">Brands / Advertisers</div>
+        <div class="card-names">Mercedes-Benz · Red Bull · Mountain Dew · Coca-Cola</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-number">04</div>
+  <div class="section-tag">Core Issue</div>
+  <h2 class="section-title">The Problem</h2>
+  <div class="problem-layout">
+    <div class="problem-text">
+      <div class="big-statement">All entities are extremely interdependent.</div>
+      <p class="sub">The entire ecosystem sits on a fragile chain. If one entity — a developer, a team, a sponsor — decides to quit or loses confidence, the entire structure risks collapsing. Like dominos, instability cascades instantly.</p>
+    </div>
+    <div class="domino-visual">
+      <div class="domino"></div>
+      <div class="domino"></div>
+      <div class="domino"></div>
+      <div class="domino"></div>
+      <div class="domino"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEAKNESS -->
+<section id="weakness" style="padding-top:0;">
+  <div class="section-tag">Vulnerabilities</div>
+  <h2 class="section-title">Ecosystem Weakness</h2>
+  <div class="weakness-grid">
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Gamers</div>
+      <div class="wc-issue">Completely Dependent on the Industry</div>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Teams</div>
+      <div class="wc-issue">Completely Dependent on the Industry</div>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Leagues</div>
+      <div class="wc-issue">Completely Dependent on the Industry</div>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Viewers</div>
+      <div class="wc-issue">Completely Dependent on the Industry</div>
+    </div>
+  </div>
+  <div class="weakness-bottom">
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Developers / Publishers</div>
+      <div class="wc-issue">Already Making Profit from Games</div>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-label">Entity</div>
+      <div class="wc-title">Brands / Advertisers</div>
+      <div class="wc-issue">Completely Dependent on the Industry</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MOVEMENT -->
+<div class="movement-full" id="movement">
+  <div class="movement-inner">
+    <div class="movement-left">
+      <div class="section-tag" style="color:rgba(255,120,120,0.8);">Strategy</div>
+      <h2 class="section-title">E-Sports Teams<br>Movement</h2>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; color:rgba(245,245,240,0.65); font-size:0.95rem; line-height:1.7;">
+        <li>→ E-sport teams drew inspiration from NBA and NFL club models.</li>
+        <li>→ They worked toward independence using 3 core strategies.</li>
+      </ul>
+    </div>
+    <div class="movement-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Signing Sponsorship Deals</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Winning Competitions</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Investment Funding</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHALLENGES -->
+<section id="challenges">
+  <div class="section-number">07</div>
+  <div class="section-tag">Reality Check</div>
+  <h2 class="section-title">Challenges<br>& Failure</h2>
+  <div class="challenges-list">
+    <div class="challenge-item">
+      <div class="challenge-icon">⚠️</div>
+      <div class="challenge-text">Mis-management of revenues caused by inexperienced staff and directors led to poor financial decisions and structural instability.</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon">📈</div>
+      <div class="challenge-text">Winning leagues and tournaments boosted popularity far more than actual revenue — fame outpaced financial sustainability.</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon">💸</div>
+      <div class="challenge-text">Teams spent more than 70% of revenue on world-class players and famous public figures, leaving little for operations or growth.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAZE CLAN CASE STUDY -->
+<div class="faze-full" id="faze">
+  <div class="faze-inner">
+    <div class="section-tag">Case Study</div>
+    <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,6vw,6rem); line-height:1;">Share Price of<br><span style="color:var(--red);">FaZe Clan</span> Since IPO</h2>
+    <div class="chart-container">
+      <div class="chart-bars">
+        <div class="bar-group">
+          <div class="bar" style="height:100%; position:relative;">
+            <span class="bar-val">$9.68</span>
+          </div>
+          <div class="bar-date">Aug 2022</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:21%; position:relative;">
+            <span class="bar-val">$2.03</span>
+          </div>
+          <div class="bar-date">Oct 2022</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:9%; position:relative;">
+            <span class="bar-val">$0.87</span>
+          </div>
+          <div class="bar-date">Dec 2022</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:4.7%; position:relative;">
+            <span class="bar-val">$0.45</span>
+          </div>
+          <div class="bar-date">Feb 2023</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:3.8%; position:relative;">
+            <span class="bar-val">$0.37</span>
+          </div>
+          <div class="bar-date">Jun 2023</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:1.8%; position:relative;">
+            <span class="bar-val">$0.17</span>
+          </div>
+          <div class="bar-date">Aug 2023</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:1.9%; position:relative;">
+            <span class="bar-val">$0.18</span>
+          </div>
+          <div class="bar-date">Dec 2023</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:1.9%; position:relative;">
+            <span class="bar-val">$0.18</span>
+          </div>
+          <div class="bar-date">Feb 2024</div>
+        </div>
+      </div>
+      <p class="chart-note">From $9.68 at IPO to $0.18 — a 98% collapse in share value over 18 months</p>
+    </div>
+  </div>
+</div>
+
+<!-- EVALUATION -->
+<section id="evaluation">
+  <div class="section-number">09</div>
+  <div class="section-tag">Evolution</div>
+  <h2 class="section-title">The Evaluation<br>of E-Sports</h2>
+  <div class="eval-grid">
+    <div class="eval-col">
+      <div class="eval-item">
+        <div class="eval-num-badge">1</div>
+        <div class="eval-label">Signing Sponsorship Deals</div>
+      </div>
+      <div class="eval-item">
+        <div class="eval-num-badge">2</div>
+        <div class="eval-label">Winning Competitions</div>
+      </div>
+      <div class="eval-item">
+        <div class="eval-num-badge">3</div>
+        <div class="eval-label">Investment Funding</div>
+      </div>
+    </div>
+    <div class="eval-arrow">→</div>
+    <div class="eval-col">
+      <div class="eval-item new">
+        <div class="eval-num-badge">1</div>
+        <div class="eval-label">Content & Creators Monetization</div>
+      </div>
+      <div class="eval-item new">
+        <div class="eval-num-badge">2</div>
+        <div class="eval-label">Brand & Lifestyle Monetization</div>
+      </div>
+      <div class="eval-item new">
+        <div class="eval-num-badge">3</div>
+        <div class="eval-label">Digital Engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCLUSION -->
+<div class="conclusion-full" id="conclusion">
+  <div class="conclusion-bg"></div>
+  <div class="conclusion-content">
+    <h2>Conclusion</h2>
+    <p class="big-q">
+      If <em>attention</em> became more valuable than competition itself…<br><br>
+      Can esports still be considered a <em>sport</em>,<br>
+      or has it become a new form of<br>
+      <em>digital entertainment</em>?
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">The Economy of E-Sports</div>
+  <div class="f-credits">Adam Touil · Souhail Aaddi &nbsp;|&nbsp; Institut des Métiers de Sport, Kénitra</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .eco-full, .movement-full, .faze-full').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+
+  // Parallax on hero title
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    const title = hero.querySelector('.hero-title');
+    const scroll = window.scrollY;
+    title.style.transform = `translateY(${scroll * 0.2}px)`;
+  });
+</script>
+
+</body>
+</html>
